@@ -298,8 +298,8 @@ class PostCardWidget extends StatelessWidget {
               const SizedBox(height: 8),
 
               // Post Text
-              Text(
-                post.content,
+              _ExpandableText(
+                text: post.content,
                 style: GoogleFonts.inter(
                   fontSize: 14.7,
                   color: const Color(0xFF4B5563),
@@ -635,6 +635,73 @@ class PostCardWidget extends StatelessWidget {
           letterSpacing: 0.3,
         ),
       ),
+    );
+  }
+}
+
+class _ExpandableText extends StatefulWidget {
+  final String text;
+  final TextStyle style;
+  final int collapsedLines;
+
+  const _ExpandableText({required this.text, required this.style})
+    : collapsedLines = 1;
+
+  @override
+  State<_ExpandableText> createState() => _ExpandableTextState();
+}
+
+class _ExpandableTextState extends State<_ExpandableText> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Check if the text actually exceeds the collapsed line count
+        final painter = TextPainter(
+          text: TextSpan(text: widget.text, style: widget.style),
+          maxLines: widget.collapsedLines,
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: constraints.maxWidth);
+
+        final isOverflowing = painter.didExceedMaxLines;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              alignment: Alignment.topLeft,
+              child: Text(
+                widget.text,
+                style: widget.style,
+                maxLines: _expanded ? null : widget.collapsedLines,
+                overflow: _expanded
+                    ? TextOverflow.visible
+                    : TextOverflow.ellipsis,
+              ),
+            ),
+            if (isOverflowing) ...[
+              const SizedBox(height: 4),
+              MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: () => setState(() => _expanded = !_expanded),
+                  child: Text(
+                    _expanded ? 'Show less' : 'Read more',
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primaryOrange,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }

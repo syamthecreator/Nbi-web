@@ -45,9 +45,9 @@ class SchoolFeedScreen extends StatelessWidget {
         builder: (context, feedProvider, _) {
           final activeSection =
               initialSection != AppRoutes.schoolFeed &&
-                      feedProvider.activeSection == AppRoutes.schoolFeed
-                  ? initialSection
-                  : feedProvider.activeSection;
+                  feedProvider.activeSection == AppRoutes.schoolFeed
+              ? initialSection
+              : feedProvider.activeSection;
 
           return Stack(
             children: [
@@ -128,9 +128,9 @@ class SchoolFeedScreen extends StatelessWidget {
               builder: (context, feedProvider, _) {
                 final activeSection =
                     initialSection != AppRoutes.schoolFeed &&
-                            feedProvider.activeSection == AppRoutes.schoolFeed
-                        ? initialSection
-                        : feedProvider.activeSection;
+                        feedProvider.activeSection == AppRoutes.schoolFeed
+                    ? initialSection
+                    : feedProvider.activeSection;
                 return MobileBottomNavBar(
                   activeRoute: activeSection,
                   onRouteSelected: (route) {
