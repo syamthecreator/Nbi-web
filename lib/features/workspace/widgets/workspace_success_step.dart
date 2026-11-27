@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../../app/routes/app_routes.dart';
 import '../../../core/constants/app_colors.dart';
 import '../providers/workspace_provider.dart';
@@ -80,12 +81,13 @@ class WorkspaceSuccessStep extends StatelessWidget {
                       ],
                     ),
                     child: const Center(
-                      child: Icon(Icons.check_rounded, color: Colors.white, size: 48),
+                      child: Icon(
+                        Icons.check_rounded,
+                        color: Colors.white,
+                        size: 48,
+                      ),
                     ),
                   ),
-                  const Positioned(top: -10, left: -12, child: Text('✨', style: TextStyle(fontSize: 22))),
-                  const Positioned(top: -14, right: -10, child: Text('🎉', style: TextStyle(fontSize: 22))),
-                  const Positioned(bottom: -6, right: 6, child: Text('⭐', style: TextStyle(fontSize: 20))),
                 ],
               ),
               const SizedBox(height: 20),
@@ -142,7 +144,10 @@ class WorkspaceSuccessStep extends StatelessWidget {
                     end: Alignment.bottomCenter,
                   ),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFFFDCD0), width: 1.5),
+                  border: Border.all(
+                    color: const Color(0xFFFFDCD0),
+                    width: 1.5,
+                  ),
                   boxShadow: const [
                     BoxShadow(
                       color: Color(0x0DFF5A00),
@@ -162,7 +167,10 @@ class WorkspaceSuccessStep extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: const Color(0xFFFFEAE0),
-                            border: Border.all(color: AppColors.primaryOrange, width: 2.5),
+                            border: Border.all(
+                              color: AppColors.primaryOrange,
+                              width: 2.5,
+                            ),
                             boxShadow: const [
                               BoxShadow(
                                 color: Color(0x33FF5A00),
@@ -173,10 +181,21 @@ class WorkspaceSuccessStep extends StatelessWidget {
                           ),
                           clipBehavior: Clip.antiAlias,
                           child: ws?.schoolLogoBytes != null
-                              ? Image.memory(ws!.schoolLogoBytes!, fit: BoxFit.cover)
+                              ? Image.memory(
+                                  ws!.schoolLogoBytes!,
+                                  fit: BoxFit.cover,
+                                )
                               : (ws?.schoolLogoUrl != null
-                                  ? Image.asset(ws!.schoolLogoUrl!, fit: BoxFit.cover)
-                                  : const Center(child: Text('🏫', style: TextStyle(fontSize: 26)))),
+                                    ? Image.asset(
+                                        ws!.schoolLogoUrl!,
+                                        fit: BoxFit.cover,
+                                      )
+                                    : const Center(
+                                        child: Text(
+                                          '🏫',
+                                          style: TextStyle(fontSize: 26),
+                                        ),
+                                      )),
                         ),
                         const SizedBox(width: 16),
                         Expanded(
@@ -195,7 +214,10 @@ class WorkspaceSuccessStep extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 3,
+                                ),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFFFEAE0),
                                   borderRadius: BorderRadius.circular(12),
@@ -228,7 +250,8 @@ class WorkspaceSuccessStep extends StatelessWidget {
                             children: [
                               _DetailBox(
                                 label: 'WORKSPACE URL',
-                                value: 'nbi.in/${ws?.workspaceName.isNotEmpty == true ? ws!.workspaceName : 'oxford-hs'}',
+                                value:
+                                    'nbi.in/${ws?.workspaceName.isNotEmpty == true ? ws!.workspaceName : 'oxford-hs'}',
                                 isOrange: true,
                               ),
                               const SizedBox(height: 14),
@@ -269,7 +292,10 @@ class WorkspaceSuccessStep extends StatelessWidget {
                     Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 6,
+                          ),
                           decoration: BoxDecoration(
                             color: const Color(0xFFDCFCE7),
                             borderRadius: BorderRadius.circular(20),
@@ -337,7 +363,10 @@ class WorkspaceSuccessStep extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                     onTap: () {
                       wsProvider.cancelRedirectTimer();
-                      Navigator.pushReplacementNamed(context, AppRoutes.schoolFeed);
+                      Navigator.pushReplacementNamed(
+                        context,
+                        AppRoutes.schoolFeed,
+                      );
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -351,7 +380,11 @@ class WorkspaceSuccessStep extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 10),
-                        const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 20),
+                        const Icon(
+                          Icons.arrow_forward_rounded,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                       ],
                     ),
                   ),
@@ -380,7 +413,8 @@ class WorkspaceSuccessStep extends StatelessWidget {
                     ),
                     child: FractionallySizedBox(
                       alignment: Alignment.centerLeft,
-                      widthFactor: ((5 - wsProvider.redirectCountdown) / 5.0).clamp(0.0, 1.0),
+                      widthFactor: ((5 - wsProvider.redirectCountdown) / 5.0)
+                          .clamp(0.0, 1.0),
                       child: Container(
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
@@ -440,7 +474,9 @@ class _DetailBox extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: 13.5,
               fontWeight: FontWeight.w700,
-              color: isOrange ? AppColors.primaryOrange : const Color(0xFF1E293B),
+              color: isOrange
+                  ? AppColors.primaryOrange
+                  : const Color(0xFF1E293B),
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

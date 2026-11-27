@@ -56,21 +56,6 @@ class SignupSuccessStep extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Positioned(
-                  top: -10,
-                  left: -10,
-                  child: Text('✨', style: TextStyle(fontSize: 20)),
-                ),
-                const Positioned(
-                  top: -12,
-                  right: -12,
-                  child: Text('🎉', style: TextStyle(fontSize: 20)),
-                ),
-                const Positioned(
-                  bottom: -8,
-                  right: 10,
-                  child: Text('⭐', style: TextStyle(fontSize: 18)),
-                ),
               ],
             ),
             const SizedBox(height: 20),
