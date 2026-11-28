@@ -48,27 +48,31 @@ class SettingsContent extends StatelessWidget {
                   const SizedBox(height: 14),
 
                   // Category Tabs
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      _SettingsTabButton(
-                        title: 'All Settings',
-                        isActive: activeTab == 'all',
-                        onTap: () => settingsProvider.setActiveTab('all'),
-                      ),
-                      _SettingsTabButton(
-                        title: 'Notification Preferences',
-                        isActive: activeTab == 'notifications',
-                        onTap: () =>
-                            settingsProvider.setActiveTab('notifications'),
-                      ),
-                      _SettingsTabButton(
-                        title: 'Privacy & Security',
-                        isActive: activeTab == 'security',
-                        onTap: () => settingsProvider.setActiveTab('security'),
-                      ),
-                    ],
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        _SettingsTabButton(
+                          title: 'All Settings',
+                          isActive: activeTab == 'all',
+                          onTap: () => settingsProvider.setActiveTab('all'),
+                        ),
+                        _SettingsTabButton(
+                          title: 'Notification Preferences',
+                          isActive: activeTab == 'notifications',
+                          onTap: () =>
+                              settingsProvider.setActiveTab('notifications'),
+                        ),
+                        _SettingsTabButton(
+                          title: 'Privacy & Security',
+                          isActive: activeTab == 'security',
+                          onTap: () =>
+                              settingsProvider.setActiveTab('security'),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

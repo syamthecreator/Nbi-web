@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../app/routes/app_routes.dart';
 import '../constants/app_assets.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_typography.dart';
 import 'hover_builder.dart';
+
+const String kMobileCommunityRoute = 'community';
+
 class SidebarNavigation extends StatelessWidget {
   final String activeRoute;
   final double width;
@@ -214,21 +218,26 @@ class _SidebarItem extends StatelessWidget {
                     ),
                   ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
                   child: Row(
                     children: [
-                      Icon(
-                        icon,
-                        size: 20,
-                        color: iconColor,
-                      ),
+                      Icon(icon, size: 20, color: iconColor),
                       const SizedBox(width: 14),
-                      Text(
-                        title,
-                        style: GoogleFonts.montserrat(
-                          fontSize: 15.0,
-                          fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
-                          color: itemColor,
+                      Expanded(
+                        child: Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.montserrat(
+                            fontSize: 15.0,
+                            fontWeight: isActive
+                                ? FontWeight.w700
+                                : FontWeight.w600,
+                            color: itemColor,
+                          ),
                         ),
                       ),
                     ],
@@ -268,30 +277,41 @@ class MobileBottomNavBar extends StatelessWidget {
       height: 60,
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(
-          top: BorderSide(color: Color(0xFFE5E7EB), width: 1.0),
-        ),
+        border: Border(top: BorderSide(color: Color(0xFFE5E7EB), width: 1.0)),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _BottomNavItem(
-            icon: Icons.description_outlined,
-            label: 'Feed',
-            isActive: activeRoute == AppRoutes.schoolFeed,
-            onTap: () => _handleNavigation(context, AppRoutes.schoolFeed),
+          Expanded(
+            child: _BottomNavItem(
+              icon: Icons.description_outlined,
+              label: 'Feed',
+              isActive: activeRoute == AppRoutes.schoolFeed,
+              onTap: () => _handleNavigation(context, AppRoutes.schoolFeed),
+            ),
           ),
-          _BottomNavItem(
-            icon: Icons.settings_outlined,
-            label: 'Settings',
-            isActive: activeRoute == AppRoutes.settings,
-            onTap: () => _handleNavigation(context, AppRoutes.settings),
+          Expanded(
+            child: _BottomNavItem(
+              icon: Icons.groups_outlined,
+              label: 'Community',
+              isActive: activeRoute == kMobileCommunityRoute,
+              onTap: () => _handleNavigation(context, kMobileCommunityRoute),
+            ),
           ),
-          _BottomNavItem(
-            icon: Icons.person_outline,
-            label: 'Profile',
-            isActive: activeRoute == AppRoutes.profile,
-            onTap: () => _handleNavigation(context, AppRoutes.profile),
+          Expanded(
+            child: _BottomNavItem(
+              icon: Icons.settings_outlined,
+              label: 'Settings',
+              isActive: activeRoute == AppRoutes.settings,
+              onTap: () => _handleNavigation(context, AppRoutes.settings),
+            ),
+          ),
+          Expanded(
+            child: _BottomNavItem(
+              icon: Icons.person_outline,
+              label: 'Profile',
+              isActive: activeRoute == AppRoutes.profile,
+              onTap: () => _handleNavigation(context, AppRoutes.profile),
+            ),
           ),
         ],
       ),
@@ -313,26 +333,29 @@ class _BottomNavItem extends StatelessWidget {
   });
 
   @override
+  @override
   Widget build(BuildContext context) {
+    final color = isActive ? AppColors.primaryOrange : const Color(0xFF6B7280);
+
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              size: 20,
-              color: isActive ? AppColors.primaryOrange : const Color(0xFF6B7280),
-            ),
+            Icon(icon, size: 20, color: color),
             const SizedBox(height: 2),
             Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
-                color: isActive ? AppColors.primaryOrange : const Color(0xFF6B7280),
+                color: color,
               ),
             ),
           ],

@@ -86,6 +86,7 @@ class SchoolFeedScreen extends StatelessWidget {
                             activeSection,
                             feedProvider,
                             isDesktop,
+                            !isTabletOrDesktop, // isMobile
                           ),
                         ),
                       ),
@@ -148,15 +149,39 @@ class SchoolFeedScreen extends StatelessWidget {
     String activeSection,
     FeedProvider feedProvider,
     bool isDesktop,
+    bool isMobile,
   ) {
     switch (activeSection) {
       case AppRoutes.settings:
         return const SettingsContent();
       case AppRoutes.profile:
         return const ProfileContent();
+
+      case kMobileCommunityRoute:
+        if (isMobile) {
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 20),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight - 20,
+                  ),
+                  child: IntrinsicHeight(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: const [Expanded(child: CommunityWidget())],
+                    ),
+                  ),
+                ),
+              );
+            },
+          );
+        }
+        return _buildFeedStream(context, feedProvider, isDesktop, isMobile);
       case AppRoutes.schoolFeed:
       default:
-        return _buildFeedStream(context, feedProvider, isDesktop);
+        return _buildFeedStream(context, feedProvider, isDesktop, isMobile);
     }
   }
 
@@ -164,6 +189,7 @@ class SchoolFeedScreen extends StatelessWidget {
     BuildContext context,
     FeedProvider feedProvider,
     bool isDesktop,
+    bool isMobile,
   ) {
     final posts = feedProvider.filteredPosts;
 
@@ -258,9 +284,20 @@ class SchoolFeedScreen extends StatelessWidget {
         ),
 
         // SCROLLABLE posts only
+        // SCROLLABLE posts only (mobile: SponsoredStoreWidget first, then posts)
         Expanded(
           child: posts.isEmpty
-              ? const SingleChildScrollView(child: _EmptyFeedState())
+              ? SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      if (isMobile) ...[
+                        const SponsoredStoreWidget(),
+                        const SizedBox(height: 20),
+                      ],
+                      const _EmptyFeedState(),
+                    ],
+                  ),
+                )
               : LayoutBuilder(
                   builder: (context, c) => OverflowBox(
                     maxWidth: c.maxWidth + 40,
@@ -268,9 +305,19 @@ class SchoolFeedScreen extends StatelessWidget {
                       width: c.maxWidth + 40,
                       child: ListView.builder(
                         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                        itemCount: posts.length,
-                        itemBuilder: (context, index) =>
-                            PostCardWidget(post: posts[index]),
+                        itemCount: posts.length + (isMobile ? 1 : 0),
+                        itemBuilder: (context, index) {
+                          if (isMobile) {
+                            if (index == 0) {
+                              return const Padding(
+                                padding: EdgeInsets.only(bottom: 20),
+                                child: SponsoredStoreWidget(),
+                              );
+                            }
+                            return PostCardWidget(post: posts[index - 1]);
+                          }
+                          return PostCardWidget(post: posts[index]);
+                        },
                       ),
                     ),
                   ),
