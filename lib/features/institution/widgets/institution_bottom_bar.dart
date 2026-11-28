@@ -15,6 +15,8 @@ class InstitutionBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width < 600;
+
     return Container(
       width: double.infinity,
       decoration: const BoxDecoration(
@@ -28,23 +30,30 @@ class InstitutionBottomBar extends StatelessWidget {
           ),
         ],
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 16 : 40,
+        vertical: 16,
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1380),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Selection Status Text
-              Text(
-                '${instProvider.selectedCount} institution${instProvider.selectedCount > 1 ? 's' : ''} followed',
-                style: GoogleFonts.montserrat(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primaryOrange,
+              // Selection Status Text (takes remaining width, wraps)
+              Expanded(
+                child: Text(
+                  '${instProvider.selectedCount} institution${instProvider.selectedCount > 1 ? 's' : ''} followed',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.montserrat(
+                    fontSize: isMobile ? 13 : 14.5,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primaryOrange,
+                  ),
                 ),
               ),
+              const SizedBox(width: 12),
 
               // Continue Button
               Material(
@@ -61,8 +70,10 @@ class InstitutionBottomBar extends StatelessWidget {
                     Navigator.pushNamed(context, AppRoutes.selectClassDivision);
                   },
                   child: Ink(
-                    height: 50,
-                    padding: const EdgeInsets.symmetric(horizontal: 28),
+                    height: isMobile ? 46 : 50,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 20 : 28,
+                    ),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
                         colors: [Color(0xFFFF6000), Color(0xFFFF4500)],
@@ -86,11 +97,11 @@ class InstitutionBottomBar extends StatelessWidget {
                           'Continue',
                           style: GoogleFonts.montserrat(
                             color: Colors.white,
-                            fontSize: 17,
+                            fontSize: isMobile ? 15.5 : 17,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 8),
                         const Icon(
                           Icons.arrow_forward_rounded,
                           size: 18,

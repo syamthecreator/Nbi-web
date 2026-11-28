@@ -32,30 +32,40 @@ class ClassDivisionBottomBar extends StatelessWidget {
               ),
             ],
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+          padding: EdgeInsets.symmetric(
+            horizontal: MediaQuery.of(context).size.width < 600 ? 16 : 40,
+            vertical: 16,
+          ),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1380),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Status Text
-                  Text(
-                    isAllConfigured
-                        ? 'Class and division setup complete for all schools'
-                        : 'Class and division setup in progress',
-                    style: GoogleFonts.montserrat(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.primaryOrange,
+                  // Status Text (takes remaining width, wraps instead of overflowing)
+                  Expanded(
+                    child: Text(
+                      isAllConfigured
+                          ? 'Class and division setup complete for all schools'
+                          : 'Class and division setup in progress',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.montserrat(
+                        fontSize: MediaQuery.of(context).size.width < 600
+                            ? 13
+                            : 14.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primaryOrange,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 12),
 
                   // Next Button
                   HoverBuilder(
                     cursor: SystemMouseCursors.click,
                     builder: (context, isHovered) {
+                      final isMobile = MediaQuery.of(context).size.width < 600;
                       return Material(
                         color: Colors.transparent,
                         child: InkWell(
@@ -66,32 +76,32 @@ class ClassDivisionBottomBar extends StatelessWidget {
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
                             curve: Curves.easeOut,
-                            height: 50,
-                            constraints: const BoxConstraints(minWidth: 200),
-                            padding: const EdgeInsets.symmetric(horizontal: 28),
+                            height: isMobile ? 46 : 50,
+                            constraints: BoxConstraints(
+                              minWidth: isMobile ? 110 : 200,
+                            ),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isMobile ? 22 : 28,
+                            ),
                             transform: Matrix4.translationValues(
                               0,
                               isHovered ? -2.0 : 0.0,
                               0,
                             ),
                             decoration: BoxDecoration(
-                              gradient: isHovered
-                                  ? const LinearGradient(
-                                      colors: [
+                              gradient: LinearGradient(
+                                colors: isHovered
+                                    ? const [
                                         Color(0xFFE05300),
                                         Color(0xFFE03B00),
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    )
-                                  : const LinearGradient(
-                                      colors: [
+                                      ]
+                                    : const [
                                         Color(0xFFFF6000),
                                         Color(0xFFFF4500),
                                       ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    ),
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
                               borderRadius: BorderRadius.circular(25),
                               boxShadow: [
                                 BoxShadow(
@@ -108,7 +118,7 @@ class ClassDivisionBottomBar extends StatelessWidget {
                               'Next',
                               style: GoogleFonts.montserrat(
                                 color: Colors.white,
-                                fontSize: 17,
+                                fontSize: isMobile ? 16 : 17,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

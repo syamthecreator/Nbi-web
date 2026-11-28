@@ -283,18 +283,16 @@ class SchoolFeedScreen extends StatelessWidget {
           ),
         ),
 
-        // SCROLLABLE posts only
-        // SCROLLABLE posts only (mobile: SponsoredStoreWidget first, then posts)
         Expanded(
           child: posts.isEmpty
               ? SingleChildScrollView(
                   child: Column(
                     children: [
-                      if (isMobile) ...[
-                        const SponsoredStoreWidget(),
-                        const SizedBox(height: 20),
-                      ],
                       const _EmptyFeedState(),
+                      if (isMobile) ...[
+                        const SizedBox(height: 20),
+                        const SponsoredStoreWidget(),
+                      ],
                     ],
                   ),
                 )
@@ -307,16 +305,20 @@ class SchoolFeedScreen extends StatelessWidget {
                         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                         itemCount: posts.length + (isMobile ? 1 : 0),
                         itemBuilder: (context, index) {
-                          if (isMobile) {
-                            if (index == 0) {
-                              return const Padding(
-                                padding: EdgeInsets.only(bottom: 20),
-                                child: SponsoredStoreWidget(),
-                              );
-                            }
-                            return PostCardWidget(post: posts[index - 1]);
+                          if (!isMobile) {
+                            return PostCardWidget(post: posts[index]);
                           }
-                          return PostCardWidget(post: posts[index]);
+                          // Mobile: post 1, then sponsored, then the rest
+                          if (index == 0) {
+                            return PostCardWidget(post: posts[0]);
+                          }
+                          if (index == 1) {
+                            return const Padding(
+                              padding: EdgeInsets.only(bottom: 20),
+                              child: SponsoredStoreWidget(),
+                            );
+                          }
+                          return PostCardWidget(post: posts[index - 1]);
                         },
                       ),
                     ),
