@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:nbi_web/core/utils/initialize.dart';
 
 import 'app/app.dart';
 
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+Future<void> main() async {
+  await initializeApp();
+
   runApp(const NbiApp());
 }

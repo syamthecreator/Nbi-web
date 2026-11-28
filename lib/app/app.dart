@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nbi_web/features/splash/screens/splash_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../features/auth/providers/auth_provider.dart';
@@ -39,8 +40,14 @@ class NbiApp extends StatelessWidget {
         title: 'NBI – Notice Board India',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
-        initialRoute: AppRoutes.splash,
         routes: AppRoutes.routes,
+        // Always start on the splash, whatever URL the browser reloaded on
+        onGenerateInitialRoutes: (String initialRoute) => [
+          MaterialPageRoute(
+            settings: const RouteSettings(name: AppRoutes.splash),
+            builder: (_) => const SplashScreen(),
+          ),
+        ],
       ),
     );
   }

@@ -17,14 +17,18 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (context.mounted) {
-        context.read<SplashProvider>().startSplashTimer(() {
-          if (context.mounted && ModalRoute.of(context)?.isCurrent == true) {
-            _navigateToNext(context);
-          }
-        });
-      }
+    final ready = context.select<SplashProvider, bool>((p) => p.assetsReady);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!context.mounted) return;
+      final splash = context.read<SplashProvider>();
+      await splash.preloadAssets(context);
+      if (!context.mounted) return;
+      splash.startSplashTimer(() {
+        if (context.mounted && ModalRoute.of(context)?.isCurrent == true) {
+          _navigateToNext(context);
+        }
+      });
     });
 
     return Scaffold(
@@ -33,19 +37,20 @@ class SplashScreen extends StatelessWidget {
         onTap: () => _navigateToNext(context),
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
-        child: Stack(
-          children: [
-            // Organic Background Shapes (Top-Left & Bottom-Right)
-            const BackgroundShapes(showTopLeft: true, showBottomRight: true),
-
-            // Center Content
-            const Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24),
-                child: SplashLogoView(),
+        child: AnimatedOpacity(
+          duration: const Duration(milliseconds: 250),
+          opacity: ready ? 1 : 0,
+          child: const Stack(
+            children: [
+              BackgroundShapes(showTopLeft: true, showBottomRight: true),
+              Center(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 24),
+                  child: SplashLogoView(),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
