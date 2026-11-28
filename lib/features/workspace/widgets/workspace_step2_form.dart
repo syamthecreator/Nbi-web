@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../../core/widgets/custom_dropdown.dart';
 import '../../../core/widgets/custom_text_field.dart';
 import '../providers/workspace_provider.dart';
@@ -79,9 +80,19 @@ class WorkspaceStep2Form extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: col1)),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: col1,
+                ),
+              ),
               const SizedBox(width: 48),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: col2)),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: col2,
+                ),
+              ),
             ],
           )
         else
@@ -96,27 +107,37 @@ class WorkspaceStep2Form extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             // Back Button (.btn-workspace-back)
-            Container(
-              height: 48,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFCBD5E1), width: 1.5),
-              ),
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
+            Flexible(
+              flex: isDesktop ? 0 : 2,
+              child: Container(
+                height: 48,
+                decoration: BoxDecoration(
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
-                  onTap: wsProvider.goToStep1,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 44),
-                    child: Center(
-                      child: Text(
-                        'Back',
-                        style: GoogleFonts.montserrat(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF475569),
+                  border: Border.all(
+                    color: const Color(0xFFCBD5E1),
+                    width: 1.5,
+                  ),
+                ),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: wsProvider.goToStep1,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isDesktop ? 44 : 16,
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Back',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.montserrat(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF475569),
+                          ),
                         ),
                       ),
                     ),
@@ -124,43 +145,50 @@ class WorkspaceStep2Form extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 16),
+            SizedBox(width: isDesktop ? 16 : 12),
 
             // Create Workspace Button (.btn-workspace-next)
-            Container(
-              height: 48,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFFF6000), Color(0xFFFF4500)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x4DFF5A00),
-                    blurRadius: 16,
-                    offset: Offset(0, 4),
+            Flexible(
+              flex: isDesktop ? 0 : 3,
+              child: Container(
+                height: 48,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFFFF6000), Color(0xFFFF4500)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
-                ],
-              ),
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
                   borderRadius: BorderRadius.circular(12),
-                  onTap: () {
-                    wsProvider.submitWorkspace();
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 52),
-                    child: Center(
-                      child: Text(
-                        'Create Workspace',
-                        style: GoogleFonts.montserrat(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.white,
-                          letterSpacing: 0.2,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x4DFF5A00),
+                      blurRadius: 16,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () {
+                      wsProvider.submitWorkspace();
+                    },
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isDesktop ? 52 : 16,
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Create Workspace',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.montserrat(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                            letterSpacing: 0.2,
+                          ),
                         ),
                       ),
                     ),

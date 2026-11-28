@@ -299,6 +299,7 @@ class PostCardWidget extends StatelessWidget {
 
               // Post Text
               _ExpandableText(
+                postId: post.id,
                 text: post.content,
                 style: GoogleFonts.inter(
                   fontSize: 14.7,
@@ -641,29 +642,29 @@ class PostCardWidget extends StatelessWidget {
   }
 }
 
-class _ExpandableText extends StatefulWidget {
+class _ExpandableText extends StatelessWidget {
+  final String postId;
   final String text;
   final TextStyle style;
   final int collapsedLines;
 
-  const _ExpandableText({required this.text, required this.style})
-    : collapsedLines = 1;
-
-  @override
-  State<_ExpandableText> createState() => _ExpandableTextState();
-}
-
-class _ExpandableTextState extends State<_ExpandableText> {
-  bool _expanded = false;
+  const _ExpandableText({
+    required this.postId,
+    required this.text,
+    required this.style,
+  }) : collapsedLines = 1;
 
   @override
   Widget build(BuildContext context) {
+    final expanded = context.select<FeedProvider, bool>(
+      (p) => p.isPostExpanded(postId),
+    );
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Check if the text actually exceeds the collapsed line count
         final painter = TextPainter(
-          text: TextSpan(text: widget.text, style: widget.style),
-          maxLines: widget.collapsedLines,
+          text: TextSpan(text: text, style: style),
+          maxLines: collapsedLines,
           textDirection: TextDirection.ltr,
         )..layout(maxWidth: constraints.maxWidth);
 
@@ -676,10 +677,10 @@ class _ExpandableTextState extends State<_ExpandableText> {
               duration: const Duration(milliseconds: 200),
               alignment: Alignment.topLeft,
               child: Text(
-                widget.text,
-                style: widget.style,
-                maxLines: _expanded ? null : widget.collapsedLines,
-                overflow: _expanded
+                text,
+                style: style,
+                maxLines: expanded ? null : collapsedLines,
+                overflow: expanded
                     ? TextOverflow.visible
                     : TextOverflow.ellipsis,
               ),
@@ -689,9 +690,10 @@ class _ExpandableTextState extends State<_ExpandableText> {
               MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: GestureDetector(
-                  onTap: () => setState(() => _expanded = !_expanded),
+                  onTap: () =>
+                      context.read<FeedProvider>().togglePostExpanded(postId),
                   child: Text(
-                    _expanded ? 'Show less' : 'Read more',
+                    expanded ? 'Show less' : 'Read more',
                     style: GoogleFonts.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,

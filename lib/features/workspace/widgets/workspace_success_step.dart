@@ -32,10 +32,7 @@ class WorkspaceSuccessStep extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 680),
         child: Container(
           width: double.infinity,
-          padding: EdgeInsets.symmetric(
-            horizontal: isDesktop ? 40 : 20,
-            vertical: isDesktop ? 36 : 24,
-          ),
+          padding: EdgeInsets.all(isDesktop ? 24 : 16),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(28),
@@ -206,8 +203,11 @@ class WorkspaceSuccessStep extends StatelessWidget {
                                 ws?.institutionName.isNotEmpty == true
                                     ? ws!.institutionName
                                     : 'Oxford High School',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                                 style: GoogleFonts.montserrat(
                                   fontSize: 18,
+
                                   fontWeight: FontWeight.w800,
                                   color: const Color(0xFF0F172A),
                                 ),
@@ -243,91 +243,135 @@ class WorkspaceSuccessStep extends StatelessWidget {
                     const SizedBox(height: 18),
 
                     // 4-Cell Details Grid (.success-details-grid)
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            children: [
-                              _DetailBox(
-                                label: 'WORKSPACE URL',
-                                value:
-                                    'nbi.in/${ws?.workspaceName.isNotEmpty == true ? ws!.workspaceName : 'oxford-hs'}',
-                                isOrange: true,
-                              ),
-                              const SizedBox(height: 14),
-                              _DetailBox(
-                                label: 'PRIMARY ADMIN',
-                                value: ws?.adminFullName.isNotEmpty == true
-                                    ? ws!.adminFullName
-                                    : 'Rahul Sharma',
-                              ),
-                            ],
+                    // Details (grid on desktop, stacked on mobile)
+                    if (isDesktop)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              children: [
+                                _DetailBox(
+                                  label: 'WORKSPACE URL',
+                                  value:
+                                      'nbi.in/${ws?.workspaceName.isNotEmpty == true ? ws!.workspaceName : 'oxford-hs'}',
+                                  isOrange: true,
+                                ),
+                                const SizedBox(height: 14),
+                                _DetailBox(
+                                  label: 'PRIMARY ADMIN',
+                                  value: ws?.adminFullName.isNotEmpty == true
+                                      ? ws!.adminFullName
+                                      : 'Rahul Sharma',
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 20),
-                        Expanded(
-                          child: Column(
-                            children: [
-                              _DetailBox(
-                                label: 'INSTITUTION CODE',
-                                value: ws?.institutionCode.isNotEmpty == true
-                                    ? ws!.institutionCode
-                                    : 'NBI-SCH-8842',
-                              ),
-                              const SizedBox(height: 14),
-                              _DetailBox(
-                                label: 'DESIGNATION',
-                                value: ws?.adminDesignation.isNotEmpty == true
-                                    ? ws!.adminDesignation
-                                    : 'Principal / Headmaster',
-                              ),
-                            ],
+                          const SizedBox(width: 20),
+                          Expanded(
+                            child: Column(
+                              children: [
+                                _DetailBox(
+                                  label: 'INSTITUTION CODE',
+                                  value: ws?.institutionCode.isNotEmpty == true
+                                      ? ws!.institutionCode
+                                      : 'NBI-SCH-8842',
+                                ),
+                                const SizedBox(height: 14),
+                                _DetailBox(
+                                  label: 'DESIGNATION',
+                                  value: ws?.adminDesignation.isNotEmpty == true
+                                      ? ws!.adminDesignation
+                                      : 'Principal / Headmaster',
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      )
+                    else
+                      Column(
+                        children: [
+                          _DetailBox(
+                            label: 'WORKSPACE URL',
+                            value:
+                                'nbi.in/${ws?.workspaceName.isNotEmpty == true ? ws!.workspaceName : 'oxford-hs'}',
+                            isOrange: true,
+                          ),
+                          const SizedBox(height: 12),
+                          _DetailBox(
+                            label: 'INSTITUTION CODE',
+                            value: ws?.institutionCode.isNotEmpty == true
+                                ? ws!.institutionCode
+                                : 'NBI-SCH-8842',
+                          ),
+                          const SizedBox(height: 12),
+                          _DetailBox(
+                            label: 'PRIMARY ADMIN',
+                            value: ws?.adminFullName.isNotEmpty == true
+                                ? ws!.adminFullName
+                                : 'Rahul Sharma',
+                          ),
+                          const SizedBox(height: 12),
+                          _DetailBox(
+                            label: 'DESIGNATION',
+                            value: ws?.adminDesignation.isNotEmpty == true
+                                ? ws!.adminDesignation
+                                : 'Principal / Headmaster',
+                          ),
+                        ],
+                      ),
                     const SizedBox(height: 18),
 
                     // Status Badge Row (.badge-status-active)
+                    // Status Badge Row (.badge-status-active)
                     Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFDCFCE7),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: const Color(0xFFBBF7D0)),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Color(0xFF16A34A),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Color(0x9916A34A),
-                                      blurRadius: 8,
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFDCFCE7),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: const Color(0xFFBBF7D0),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Color(0xFF16A34A),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Color(0x9916A34A),
+                                        blurRadius: 8,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Text(
+                                    'Workspace Status: Active & Verified',
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: GoogleFonts.inter(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      color: const Color(0xFF15803D),
                                     ),
-                                  ],
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                'Workspace Status: Active & Verified',
-                                style: GoogleFonts.inter(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: const Color(0xFF15803D),
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ],

@@ -25,6 +25,17 @@ class FeedProvider extends ChangeNotifier {
   String _searchQuery = '';
   String get searchQuery => _searchQuery;
 
+  // Expanded post text (by post id)
+  final Set<String> _expandedPosts = {};
+  bool isPostExpanded(String postId) => _expandedPosts.contains(postId);
+
+  void togglePostExpanded(String postId) {
+    if (!_expandedPosts.remove(postId)) {
+      _expandedPosts.add(postId);
+    }
+    notifyListeners();
+  }
+
   String? _toastMessage;
   String? get toastMessage => _toastMessage;
 
